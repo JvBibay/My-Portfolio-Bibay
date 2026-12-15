@@ -237,16 +237,20 @@ jQuery(function ($) {
     ====================================== */
 
 
-    $('.portfolio-bg').ripples({
-        resolution: 512,
-        dropRadius: 20,
-        perturbance: 0.04,
-    });
-    $('.contact-bg').ripples({
-        resolution: 512,
-        dropRadius: 20,
-        perturbance: 0.04,
-    });
+    try {
+        $('.portfolio-bg').ripples({
+            resolution: 512,
+            dropRadius: 20,
+            perturbance: 0.04,
+        });
+    } catch (e) { /* WebGL unavailable: skip ripple effect */ }
+    try {
+        $('.contact-bg').ripples({
+            resolution: 512,
+            dropRadius: 20,
+            perturbance: 0.04,
+        });
+    } catch (e) { /* WebGL unavailable: skip ripple effect */ }
     
 
 
